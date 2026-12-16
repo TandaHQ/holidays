@@ -37,11 +37,12 @@ module Holidays
       4 => [{:mday => 25,  :year_ranges => [{:before => 2025}],:name => "ANZAC Day", :regions => [:au_nsw, :au_sa, :au_tas, :au_vic, :au_act, :au_wa]},
             {:mday => 25,  :year_ranges => [{:before => 2025}],:observed => "to_monday_if_weekend(date)", :observed_arguments => [:date], :name => "ANZAC Day", :regions => [:au_nt, :au_qld]},
             {:mday => 25, :function => "additional_anzac_on_monday_if_on_weekend(date)", :function_arguments => [:date],  :year_ranges => [{:before => 2025}],:name => "Additional public holiday for ANZAC Day", :regions => [:au_sa, :au_act]},
-            {:mday => 25,  :year_ranges => [{:after => 2026}],:name => "ANZAC Day", :regions => [:au_nsw, :au_sa, :au_tas, :au_vic, :au_wa, :au_nt]},
+            {:mday => 25,  :year_ranges => [{:after => 2026}],:name => "ANZAC Day", :regions => [:au_nsw, :au_sa, :au_tas, :au_vic, :au_wa]},
             {:mday => 25,  :year_ranges => [{:limited => 2026}],:name => "ANZAC Day", :regions => [:au_act]},
             {:mday => 25, :function => "additional_anzac_on_monday_if_on_weekend(date)", :function_arguments => [:date],  :year_ranges => [{:limited => 2026}],:name => "Additional public holiday for ANZAC Day", :regions => [:au_act]},
             {:mday => 25,  :year_ranges => [{:after => 2027}],:observed => "to_monday_if_sunday(date)", :observed_arguments => [:date], :name => "ANZAC Day", :regions => [:au_act]},
-            {:mday => 25, :function => "to_monday_if_sunday(date)", :function_arguments => [:date],  :year_ranges => [{:after => 2026}],:name => "ANZAC Day", :regions => [:au_qld]},
+            {:mday => 25,  :year_ranges => [{:limited => 2027}],:name => "Additional public holiday for ANZAC Day", :regions => [:au_act]},
+            {:mday => 25, :function => "to_monday_if_sunday(date)", :function_arguments => [:date],  :year_ranges => [{:after => 2026}],:name => "ANZAC Day", :regions => [:au_qld, :au_nt]},
             {:mday => 25, :function => "additional_anzac_on_monday_if_on_weekend(date)", :function_arguments => [:date],  :year_ranges => [{:between => 2026..2027}],:name => "Additional public holiday for ANZAC Day", :regions => [:au_nsw]},
             {:mday => 25, :function => "additional_anzac_on_monday_if_on_weekend(date)", :function_arguments => [:date], :name => "Additional public holiday for ANZAC Day", :regions => [:au_wa]}],
       5 => [{:function => "qld_labour_day_may(year)", :function_arguments => [:year], :name => "Labour Day", :regions => [:au_qld]},
@@ -78,10 +79,14 @@ module Holidays
             {:mday => 25, :function => "additional_holiday_on_monday_if_on_sunday(date)", :function_arguments => [:date],  :year_ranges => [{:before => 2023}],:name => "Additional public holiday for Christmas Day", :regions => [:au_sa]},
             {:mday => 25, :function => "additional_holiday_on_monday_if_on_weekend(date)", :function_arguments => [:date],  :year_ranges => [{:after => 2024}],:name => "Additional public holiday for Christmas Day", :regions => [:au_sa]},
             {:mday => 26, :name => "Boxing Day", :regions => [:au_act, :au_nsw, :au_qld, :au_vic, :au_wa]},
-            {:mday => 26, :function => "to_tuesday_if_monday(date)", :function_arguments => [:date], :name => "Boxing Day", :regions => [:au_sa, :au_nt]},
-            {:mday => 26, :function => "additional_holiday_if_on_weekend(date)", :function_arguments => [:date], :name => "Additional public holiday Boxing Day", :regions => [:au_act, :au_nsw, :au_qld, :au_vic, :au_wa, :au_sa, :au_nt]},
+            {:mday => 26, :function => "to_tuesday_if_monday(date)", :function_arguments => [:date], :name => "Boxing Day", :regions => [:au_nt]},
+            {:mday => 26, :function => "to_tuesday_if_monday(date)", :function_arguments => [:date],  :year_ranges => [{:before => 2025}],:name => "Boxing Day", :regions => [:au_sa]},
+            {:mday => 26, :function => "additional_holiday_if_on_weekend(date)", :function_arguments => [:date], :name => "Additional public holiday Boxing Day", :regions => [:au_act, :au_nsw, :au_qld, :au_vic, :au_wa, :au_nt]},
+            {:mday => 26, :function => "additional_holiday_if_on_weekend(date)", :function_arguments => [:date],  :year_ranges => [{:before => 2025}],:name => "Additional public holiday Boxing Day", :regions => [:au_sa]},
             {:mday => 26, :observed => "to_tuesday_if_sunday_or_monday_if_saturday(date)", :observed_arguments => [:date], :name => "Boxing Day", :regions => [:au_tas]},
-            {:function => "to_weekday_if_boxing_weekend_from_year_or_to_tuesday_if_monday(year)", :function_arguments => [:year], :name => "Proclamation Day", :regions => [:au_sa]}]
+            {:function => "to_weekday_if_boxing_weekend_from_year_or_to_tuesday_if_monday(year)", :function_arguments => [:year],  :year_ranges => [{:before => 2025}],:name => "Proclamation Day", :regions => [:au_sa]},
+            {:mday => 26,  :year_ranges => [{:after => 2026}],:name => "Proclamation Day", :regions => [:au_sa]},
+            {:mday => 26, :function => "additional_proclamation_day(date)", :function_arguments => [:date],  :year_ranges => [{:after => 2026}],:name => "Additional public holiday for Proclamation Day", :regions => [:au_sa]}]
       }
     end
 
@@ -221,6 +226,17 @@ if date.wday == 6
   date
 else
   date
+end
+},
+
+"additional_proclamation_day(date)" => Proc.new { |date|
+case date.wday
+when 6, 0
+  date + 2
+when 1
+  date + 1
+else
+  nil
 end
 },
 

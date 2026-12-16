@@ -124,7 +124,7 @@ class AuDefinitionTests < Test::Unit::TestCase  # :nodoc:
     assert_includes matching_holiday[:regions], :au_nt
 
 
-    holidays = Holidays.on(Date.civil(2026, 4, 25), [:au_nsw, :au_vic, :au_tas, :au_sa, :au_wa, :au_nt])
+    holidays = Holidays.on(Date.civil(2026, 4, 25), [:au_nsw, :au_vic, :au_tas, :au_sa, :au_wa])
     matching_holiday = holidays.find { |hol| hol[:name] == "ANZAC Day" }
     assert_not_nil matching_holiday
     assert_equal Date.civil(2026, 4, 25), matching_holiday[:date]
@@ -133,9 +133,8 @@ class AuDefinitionTests < Test::Unit::TestCase  # :nodoc:
     assert_includes matching_holiday[:regions], :au_tas
     assert_includes matching_holiday[:regions], :au_sa
     assert_includes matching_holiday[:regions], :au_wa
-    assert_includes matching_holiday[:regions], :au_nt
 
-    holidays = Holidays.on(Date.civil(2027, 4, 25), [:au_nsw, :au_vic, :au_tas, :au_sa, :au_wa, :au_nt])
+    holidays = Holidays.on(Date.civil(2027, 4, 25), [:au_nsw, :au_vic, :au_tas, :au_sa, :au_wa])
     matching_holiday = holidays.find { |hol| hol[:name] == "ANZAC Day" }
     assert_not_nil matching_holiday
     assert_equal Date.civil(2027, 4, 25), matching_holiday[:date]
@@ -144,8 +143,36 @@ class AuDefinitionTests < Test::Unit::TestCase  # :nodoc:
     assert_includes matching_holiday[:regions], :au_tas
     assert_includes matching_holiday[:regions], :au_sa
     assert_includes matching_holiday[:regions], :au_wa
+
+
+    holidays = Holidays.on(Date.civil(2026, 4, 25), [:au_nt])
+    matching_holiday = holidays.find { |hol| hol[:name] == "ANZAC Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2026, 4, 25), matching_holiday[:date]
     assert_includes matching_holiday[:regions], :au_nt
 
+    holidays = Holidays.on(Date.civil(2028, 4, 25), [:au_nt])
+    matching_holiday = holidays.find { |hol| hol[:name] == "ANZAC Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2028, 4, 25), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :au_nt
+
+
+    holidays = Holidays.on(Date.civil(2027, 4, 26), [:au_nt])
+    matching_holiday = holidays.find { |hol| hol[:name] == "ANZAC Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2027, 4, 26), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :au_nt
+
+    holidays = Holidays.on(Date.civil(2032, 4, 26), [:au_nt])
+    matching_holiday = holidays.find { |hol| hol[:name] == "ANZAC Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2032, 4, 26), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :au_nt
+
+
+    assert_nil (Holidays.on(Date.civil(2027, 4, 25), [:au_nt])[0] || {})[:name]
+    assert_nil (Holidays.on(Date.civil(2032, 4, 25), [:au_nt])[0] || {})[:name]
 
     holidays = Holidays.on(Date.civil(2026, 4, 25), [:au_act])
     matching_holiday = holidays.find { |hol| hol[:name] == "ANZAC Day" }
@@ -222,6 +249,15 @@ class AuDefinitionTests < Test::Unit::TestCase  # :nodoc:
     assert_equal Date.civil(2032, 4, 26), matching_holiday[:date]
     assert_includes matching_holiday[:regions], :au_qld
 
+
+    holidays = Holidays.on(Date.civil(2027, 4, 25), [:au_act], [:observed])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Additional public holiday for ANZAC Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2027, 4, 25), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :au_act
+
+
+    assert_nil (Holidays.on(Date.civil(2032, 4, 25), [:au_act], [:observed])[0] || {})[:name]
 
     holidays = Holidays.on(Date.civil(2028, 4, 25), [:au_act])
     matching_holiday = holidays.find { |hol| hol[:name] == "ANZAC Day" }
@@ -1171,6 +1207,54 @@ class AuDefinitionTests < Test::Unit::TestCase  # :nodoc:
 
 
     assert_nil (Holidays.on(Date.civil(2026, 4, 5), [:au_tas, :au_tas_south, :au_tas_north])[0] || {})[:name]
+
+    holidays = Holidays.on(Date.civil(2026, 12, 26), [:au_sa])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Proclamation Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2026, 12, 26), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :au_sa
+
+    holidays = Holidays.on(Date.civil(2027, 12, 26), [:au_sa])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Proclamation Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2027, 12, 26), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :au_sa
+
+    holidays = Holidays.on(Date.civil(2028, 12, 26), [:au_sa])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Proclamation Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2028, 12, 26), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :au_sa
+
+    holidays = Holidays.on(Date.civil(2033, 12, 26), [:au_sa])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Proclamation Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2033, 12, 26), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :au_sa
+
+
+    holidays = Holidays.on(Date.civil(2026, 12, 28), [:au_sa])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Additional public holiday for Proclamation Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2026, 12, 28), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :au_sa
+
+
+    holidays = Holidays.on(Date.civil(2027, 12, 28), [:au_sa])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Additional public holiday for Proclamation Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2027, 12, 28), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :au_sa
+
+    holidays = Holidays.on(Date.civil(2033, 12, 27), [:au_sa])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Additional public holiday for Proclamation Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2033, 12, 27), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :au_sa
+
+
+    assert_nil (Holidays.on(Date.civil(2028, 12, 27), [:au_sa])[0] || {})[:name]
+    assert_nil (Holidays.on(Date.civil(2028, 12, 28), [:au_sa])[0] || {})[:name]
 
   end
 end
