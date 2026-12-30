@@ -658,6 +658,24 @@ class North_americaDefinitionTests < Test::Unit::TestCase  # :nodoc:
     assert_includes matching_holiday[:regions], :ca_on
 
 
+    holidays = Holidays.on(Date.civil(2026, 12, 26), [:ca_on], [:observed])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Boxing Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2026, 12, 26), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :ca_on
+
+
+    assert_nil (Holidays.on(Date.civil(2026, 12, 28), [:ca_on], [:observed])[0] || {})[:name]
+
+    holidays = Holidays.on(Date.civil(2027, 12, 26), [:ca_on], [:observed])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Boxing Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2027, 12, 26), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :ca_on
+
+
+    assert_nil (Holidays.on(Date.civil(2027, 12, 28), [:ca_on], [:observed])[0] || {})[:name]
+
     assert_nil (Holidays.on(Date.civil(2015, 6, 21), [:ca_yt])[0] || {})[:name]
 
     assert_nil (Holidays.on(Date.civil(2016, 6, 21), [:ca_yt])[0] || {})[:name]
