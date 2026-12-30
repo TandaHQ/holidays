@@ -708,21 +708,86 @@ class North_americaDefinitionTests < Test::Unit::TestCase  # :nodoc:
 
     assert_nil (Holidays.on(Date.civil(2026, 9, 30), [:ca_on, :ca_qc, :ca_ns, :ca_nb, :ca_nl, :ca_sk], [:informal])[0] || {})[:name]
 
-    holidays = Holidays.on(Date.civil(2028, 10, 2), [:ca_bc, :ca_pe], [:observed])
+    holidays = Holidays.on(Date.civil(2028, 9, 30), [:ca_bc, :ca_pe], [:observed])
     matching_holiday = holidays.find { |hol| hol[:name] == "National Day for Truth and Reconciliation" }
     assert_not_nil matching_holiday
-    assert_equal Date.civil(2028, 10, 2), matching_holiday[:date]
+    assert_equal Date.civil(2028, 9, 30), matching_holiday[:date]
     assert_includes matching_holiday[:regions], :ca_bc
     assert_includes matching_holiday[:regions], :ca_pe
 
 
-    holidays = Holidays.on(Date.civil(2029, 10, 1), [:ca_bc, :ca_pe], [:observed])
-    matching_holiday = holidays.find { |hol| hol[:name] == "National Day for Truth and Reconciliation" }
+    assert_nil (Holidays.on(Date.civil(2028, 10, 2), [:ca_bc, :ca_pe], [:observed])[0] || {})[:name]
+
+    holidays = Holidays.on(Date.civil(2028, 1, 1), [:ca], [:observed])
+    matching_holiday = holidays.find { |hol| hol[:name] == "New Year's Day" }
     assert_not_nil matching_holiday
-    assert_equal Date.civil(2029, 10, 1), matching_holiday[:date]
+    assert_equal Date.civil(2028, 1, 1), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :ca
+
+
+    assert_nil (Holidays.on(Date.civil(2028, 1, 3), [:ca], [:observed])[0] || {})[:name]
+
+    holidays = Holidays.on(Date.civil(2028, 7, 1), [:ca], [:observed])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Canada Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2028, 7, 1), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :ca
+
+
+    assert_nil (Holidays.on(Date.civil(2028, 7, 3), [:ca], [:observed])[0] || {})[:name]
+
+    holidays = Holidays.on(Date.civil(2028, 11, 11), [:ca_ab, :ca_sk, :ca_bc, :ca_pe, :ca_nl, :ca_nt, :ca_nu, :ca_nb, :ca_yt], [:observed])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Remembrance Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2028, 11, 11), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :ca_ab
+    assert_includes matching_holiday[:regions], :ca_sk
     assert_includes matching_holiday[:regions], :ca_bc
     assert_includes matching_holiday[:regions], :ca_pe
+    assert_includes matching_holiday[:regions], :ca_nl
+    assert_includes matching_holiday[:regions], :ca_nt
+    assert_includes matching_holiday[:regions], :ca_nu
+    assert_includes matching_holiday[:regions], :ca_nb
+    assert_includes matching_holiday[:regions], :ca_yt
 
+
+    assert_nil (Holidays.on(Date.civil(2028, 11, 13), [:ca_ab, :ca_sk, :ca_bc, :ca_pe, :ca_nl, :ca_nt, :ca_nu, :ca_nb, :ca_yt], [:observed])[0] || {})[:name]
+
+    holidays = Holidays.on(Date.civil(2027, 12, 25), [:ca], [:observed])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Christmas Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2027, 12, 25), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :ca
+
+
+    assert_nil (Holidays.on(Date.civil(2027, 12, 27), [:ca], [:observed])[0] || {})[:name]
+
+    holidays = Holidays.on(Date.civil(2026, 12, 26), [:ca_on], [:observed])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Boxing Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2026, 12, 26), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :ca_on
+
+
+    assert_nil (Holidays.on(Date.civil(2026, 12, 28), [:ca_on], [:observed])[0] || {})[:name]
+
+    holidays = Holidays.on(Date.civil(2027, 12, 26), [:ca_on], [:observed])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Boxing Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2027, 12, 26), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :ca_on
+
+
+    assert_nil (Holidays.on(Date.civil(2027, 12, 28), [:ca_on], [:observed])[0] || {})[:name]
+
+    holidays = Holidays.on(Date.civil(2029, 7, 2), [:ca], [:observed])
+    matching_holiday = holidays.find { |hol| hol[:name] == "Canada Day" }
+    assert_not_nil matching_holiday
+    assert_equal Date.civil(2029, 7, 2), matching_holiday[:date]
+    assert_includes matching_holiday[:regions], :ca
+
+
+    assert_nil (Holidays.on(Date.civil(2029, 7, 1), [:ca], [:observed])[0] || {})[:name]
 
     holidays = Holidays.on(Date.civil(2007, 1, 1), [:mx], [:informal])
     matching_holiday = holidays.find { |hol| hol[:name] == "Año nuevo" }
